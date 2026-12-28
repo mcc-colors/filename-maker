@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>파일명 생성기</title>
+<style id="appcss">
+  :root { color-scheme: light; background:#fff; }
+  body { background:#fff; color:#000; font-family:"Malgun Gothic",sans-serif; font-size:14px; max-width:520px; margin:0 auto; padding-left:16px; padding-right:16px; padding-block:16px; }
+  h1 { font-size:20px; margin:0 0 12px; }
+  fieldset { border:1px solid #999; margin:0 0 10px; padding:8px 10px 10px; min-width:0; }
+  legend { font-weight:bold; }
+  button, input[type=text] { font:inherit; color:#000; border:1px solid #767676; border-radius:2px; padding:6px 10px; }
+  button { background:#e9e9ed; cursor:pointer; }
+  button[aria-pressed=true] { background:#333; color:#fff; }
+  button:disabled { color:#999; border-color:#bbb; cursor:default; }
+  input[type=text] { background:#fff; width:200px; max-width:100%; }
+  [hidden] { display:none !important; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  label { margin-right:12px; }
+  #out { font-family:Consolas,monospace; font-size:17px; background:#ffffe0; border:1px solid #000; padding:10px; word-break:break-all; margin-bottom:8px; }
+  #msg { min-height:1.4em; margin:8px 0 0; }
+  #copy { font-weight:bold; padding:8px 24px; }
+</style>
+
+<div id="app">
+<h1>파일명 생성기</h1>
+
+<fieldset>
+  <legend>1. 품목</legend>
+  <label><input type="radio" name="type" value="" checked> 제품</label>
+  <label><input type="radio" name="type" value="PKG"> 패키지</label>
+  <label><input type="radio" name="type" value="FORM"> 감수서</label>
+</fieldset>
+
+<fieldset>
+  <legend>2. 제품코드</legend>
+  <input type="text" id="code" placeholder="직접 입력" autocomplete="off" spellcheck="false">
+</fieldset>
+
+<fieldset id="dirbox">
+  <legend>3. 방향</legend>
+  <div class="row" id="dirs"></div>
+</fieldset>
+
+<fieldset id="extrabox">
+  <legend>4. 추가 항목</legend>
+  <div class="row">
+    <button type="button" id="detail" aria-pressed="false">DETAIL 추가</button>
+    <span>번호</span>
+    <button type="button" id="minus" aria-label="번호 내리기">−</button>
+    <b id="num">없음</b>
+    <button type="button" id="plus" aria-label="번호 올리기">+</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button type="button" id="subbtn" aria-pressed="false">세부항목 추가</button>
+    <input type="text" id="sub" placeholder="직접 입력" aria-label="세부항목 이름" autocomplete="off" spellcheck="false" hidden>
+  </div>
+  <div style="margin-top:4px;font-size:12px;color:#555">※ 같은 제품코드 내 다른 상품일 경우</div>
+</fieldset>
+
+<fieldset>
+  <legend id="datelegend">5. 날짜 (숫자 6자리)</legend>
+  <div class="row">
+    <input type="text" id="date" inputmode="numeric" maxlength="6" placeholder="예: 261223" autocomplete="off">
+    <button type="button" id="today">오늘</button>
+  </div>
+</fieldset>
+
+<fieldset id="formbox" hidden>
+  <legend>4. 추가 항목</legend>
+  <div class="row">
+    <span>넘버링</span>
+    <button type="button" id="fminus" aria-label="넘버링 내리기">−</button>
+    <b id="fnum">없음</b>
+    <button type="button" id="fplus" aria-label="넘버링 올리기">+</button>
+  </div>
+</fieldset>
+
+<div id="out" aria-live="polite"></div>
+<div class="row">
+  <button type="button" id="copy">복사하기</button>
+  <button type="button" id="reset">초기화</button>
+</div>
+<p id="msg" role="status"></p>
+</div>
+
+<script id="appjs">
+var DIRS = [["앞","FRONT"],["뒤","BACK"],["오른쪽","RIGHT"],["왼쪽","LEFT"],["위","TOP"],["아래","BOTTOM"],["안","INSIDE"],["옆","SIDE"]];
+var dir = "", detail = false, num = 0, useSub = false, formNum = 0;
+function $(id) { return document.getElementById(id); }
+
+function build(type, code, dir, detail, num, date, useSub, sub, formNum) {
+  if (type === "FORM") return (code || "제품코드") + "_DESIGN_APPROVAL_FORM_" + (date || "날짜") + (formNum ? "-" + formNum : "");
+  var inner = dir || "방향";
+  if (useSub) inner = (sub || "세부항목") + "_" + inner;
+  if (detail) inner += "_DETAIL" + (num ? "_" + num : "");
+  return (code || "제품코드") + (type ? "_" + type : "") + "_SAMPLE(" + inner + ")_" + (date || "날짜");
+}
+
+function render() {
+  var type = document.querySelector("input[name=type]:checked").value;
+  // 파일명에 쓸 수 없는 문자는 제외
+  var code = $("code").value.replace(/[\\\/:*?"<>|]/g, "").trim();
+  var date = $("date").value;
+  var sub = $("sub").value.replace(/[\\\/:*?"<>|]/g, "").trim();
+  $("out").textContent = build(type, code, dir, detail, num, date, useSub, sub, formNum);
+  var isForm = type === "FORM";
+
+  var missing = [];
+  if (!code) missing.push("제품코드");
+  if (!isForm && !dir) missing.push("방향");
+  if (!isForm && useSub && !sub) missing.push("세부항목");
+  if (date.length !== 6) missing.push("날짜 6자리");
+  $("copy").disabled = missing.length > 0;
+  $("msg").textContent = missing.length ? "입력 필요: " + missing.join(", ") : "";
+
+  var btns = $("dirs").children;
+  for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].value === dir);
+  $("detail").setAttribute("aria-pressed", detail);
+  $("detail").textContent = detail ? "DETAIL 빼기" : "DETAIL 추가";
+  $("num").textContent = num || "없음";
+  $("minus").disabled = num === 0;
+  $("subbtn").setAttribute("aria-pressed", useSub);
+  $("subbtn").textContent = useSub ? "세부항목 빼기" : "세부항목 추가";
+  $("sub").hidden = !useSub;
+  $("dirbox").hidden = $("extrabox").hidden = isForm;
+  $("formbox").hidden = !isForm;
+  $("datelegend").textContent = (isForm ? "3" : "5") + ". 날짜 (숫자 6자리)";
+  $("fnum").textContent = formNum || "없음";
+  $("fminus").disabled = formNum === 0;
+}
+
+DIRS.forEach(function (d) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.value = d[1];
+  b.textContent = d[0] + " " + d[1];
+  b.onclick = function () { dir = d[1]; render(); };
+  $("dirs").appendChild(b);
+});
+
+document.querySelectorAll("input[name=type]").forEach(function (r) { r.onchange = render; });
+$("code").oninput = render;
+$("date").oninput = function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); render(); };
+$("date").removeAttribute("maxlength"); // 26-12-23 처럼 붙여넣어도 숫자만 남김
+$("detail").onclick = function () { detail = !detail; if (!detail) num = 0; render(); };
+$("plus").onclick = function () { detail = true; num++; render(); };
+$("minus").onclick = function () { if (num > 0) num--; render(); };
+$("sub").oninput = render;
+$("subbtn").onclick = function () {
+  useSub = !useSub;
+  if (!useSub) $("sub").value = "";
+  render();
+  if (useSub) $("sub").focus();
+};
+$("fplus").onclick = function () { formNum++; render(); };
+$("fminus").onclick = function () { if (formNum > 0) formNum--; render(); };
+$("today").onclick = function () {
+  var t = new Date();
+  function two(n) { return ("0" + n).slice(-2); }
+  $("date").value = two(t.getFullYear() % 100) + two(t.getMonth() + 1) + two(t.getDate());
+  render();
+};
+
+$("copy").onclick = function () {
+  var text = $("out").textContent;
+  function done() { $("msg").textContent = "복사됨: " + text; }
+  function fallback() {
+    var range = document.createRange();
+    range.selectNodeContents($("out"));
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    if (ok) done(); else $("msg").textContent = "자동 복사가 안 됩니다. 선택된 글자를 Ctrl+C로 복사하세요.";
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+};
+
+$("reset").onclick = function () {
+  document.querySelector("input[name=type]").checked = true;
+  $("code").value = ""; $("date").value = ""; $("sub").value = "";
+  dir = ""; detail = false; num = 0; useSub = false; formNum = 0;
+  render();
+};
+
+render();
+</script>
+
+</html>
