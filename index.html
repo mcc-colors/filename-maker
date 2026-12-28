@@ -86,16 +86,18 @@
 </div>
 
 <script id="appjs">
-var DIRS = [["앞","FRONT"],["뒤","BACK"],["오른쪽","RIGHT"],["왼쪽","LEFT"],["위","TOP"],["아래","BOTTOM"],["안","INSIDE"],["옆","SIDE"]];
+var DIRS = [["앞","FRONT"],["뒤","BACK"],["오른쪽","RIGHT"],["왼쪽","LEFT"],["위","TOP"],["아래","BOTTOM"],["안","INSIDE"],["옆","SIDE"],["방향 없음","NONE"]];
 var dir = "", detail = false, num = 0, useSub = false, formNum = 0;
 function $(id) { return document.getElementById(id); }
 
 function build(type, code, dir, detail, num, date, useSub, sub, formNum) {
   if (type === "FORM") return (code || "제품코드") + "_DESIGN_APPROVAL_FORM_" + (date || "날짜") + (formNum ? "-" + formNum : "");
-  var inner = dir || "방향";
-  if (useSub) inner = (sub || "세부항목") + "_" + inner;
-  if (detail) inner += "_DETAIL" + (num ? "_" + num : "");
-  return (code || "제품코드") + (type ? "_" + type : "") + "_SAMPLE(" + inner + ")_" + (date || "날짜");
+  var parts = [];
+  if (useSub) parts.push(sub || "세부항목");
+  if (dir !== "NONE") parts.push(dir || "방향");
+  if (detail) parts.push("DETAIL" + (num ? "_" + num : ""));
+  var inner = parts.length ? "(" + parts.join("_") + ")" : "";
+  return (code || "제품코드") + (type ? "_" + type : "") + "_SAMPLE" + inner + "_" + (date || "날짜");
 }
 
 function render() {
@@ -135,7 +137,7 @@ DIRS.forEach(function (d) {
   var b = document.createElement("button");
   b.type = "button";
   b.value = d[1];
-  b.textContent = d[0] + " " + d[1];
+  b.textContent = d[1] === "NONE" ? d[0] : d[0] + " " + d[1];
   b.onclick = function () { dir = d[1]; render(); };
   $("dirs").appendChild(b);
 });
