@@ -19,6 +19,8 @@
   .row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
   label { margin-right:12px; }
   #out { font-family:Consolas,monospace; font-size:17px; background:#ffffe0; border:1px solid #000; padding:10px; word-break:break-all; margin-bottom:8px; }
+  .row b { display:inline-block; min-width:2.6em; text-align:center; }
+  #out.lic { font:inherit; font-size:min(11.5px, 2.1vw); padding-left:4px; padding-right:4px; white-space:pre-line; text-align:center; line-height:1.6; word-break:keep-all; overflow-wrap:anywhere; }
   #msg { min-height:1.4em; margin:8px 0 0; }
   #copy { font-weight:bold; padding:8px 24px; }
 </style>
@@ -31,11 +33,23 @@
   <label><input type="radio" name="type" value="" checked> 제품</label>
   <label><input type="radio" name="type" value="PKG"> 패키지</label>
   <label><input type="radio" name="type" value="FORM"> 감수서</label>
+  <label><input type="radio" name="type" value="LIC"> 라이선스 문구</label>
 </fieldset>
 
-<fieldset>
+<fieldset id="licbox" hidden>
+  <legend>2. 업체명</legend>
+  <input type="text" id="company" placeholder="직접 입력" aria-label="업체명" autocomplete="off" spellcheck="false">
+</fieldset>
+
+<fieldset id="codebox">
   <legend>2. 제품코드</legend>
   <input type="text" id="code" placeholder="직접 입력" autocomplete="off" spellcheck="false">
+</fieldset>
+
+<fieldset id="kindbox" hidden>
+  <legend>3. 제품/패키지</legend>
+  <label><input type="radio" name="kind" value="" checked> 제품</label>
+  <label><input type="radio" name="kind" value="PKG"> 패키지</label>
 </fieldset>
 
 <fieldset id="dirbox">
@@ -58,14 +72,15 @@
   </div>
   <div style="margin-top:4px;font-size:12px;color:#555">※ 같은 제품코드 내 다른 상품일 경우</div>
   <div class="row" style="margin-top:8px">
-    <span>넘버링 (날짜 뒤)</span>
+    <button type="button" id="sclear" aria-pressed="false">넘버링 추가</button>
+    <span>번호</span>
     <button type="button" id="sminus" aria-label="넘버링 내리기">−</button>
     <b id="snum">없음</b>
     <button type="button" id="splus" aria-label="넘버링 올리기">+</button>
   </div>
 </fieldset>
 
-<fieldset>
+<fieldset id="datebox">
   <legend id="datelegend">5. 날짜 (숫자 6자리)</legend>
   <div class="row">
     <input type="text" id="date" inputmode="numeric" maxlength="6" placeholder="예: 261223" autocomplete="off">
@@ -74,9 +89,14 @@
 </fieldset>
 
 <fieldset id="formbox" hidden>
-  <legend>4. 추가 항목</legend>
+  <legend>5. 추가 항목</legend>
+  <div class="row" style="margin-bottom:8px">
+    <button type="button" id="itembtn" aria-pressed="false">상세품목 추가</button>
+    <input type="text" id="item" placeholder="직접 입력" aria-label="상세품목 정보" autocomplete="off" spellcheck="false" hidden>
+  </div>
   <div class="row">
-    <span>넘버링</span>
+    <button type="button" id="fclear" aria-pressed="false">넘버링 추가</button>
+    <span>번호</span>
     <button type="button" id="fminus" aria-label="넘버링 내리기">−</button>
     <b id="fnum">없음</b>
     <button type="button" id="fplus" aria-label="넘버링 올리기">+</button>
@@ -93,11 +113,11 @@
 
 <script id="appjs">
 var DIRS = [["뒤","BACK"],["아래","BOTTOM"],["앞","FRONT"],["안","INSIDE"],["왼쪽","LEFT"],["오른쪽","RIGHT"],["옆","SIDE"],["위","TOP"],["방향 없음","NONE"]];
-var dir = "", detail = false, num = 0, useSub = false, formNum = 0, sampleNum = 0;
+var dir = "", detail = false, num = 0, useSub = false, formNum = 0, sampleNum = 0, useItem = false;
 function $(id) { return document.getElementById(id); }
 
-function build(type, code, dir, detail, num, date, useSub, sub, formNum, sampleNum) {
-  if (type === "FORM") return (code || "제품코드") + "_DESIGN_APPROVAL_FORM_" + (date || "날짜") + (formNum ? "-" + formNum : "");
+function build(type, code, dir, detail, num, date, useSub, sub, formNum, sampleNum, formKind, useItem, item) {
+  if (type === "FORM") return (code || "제품코드") + (formKind ? "_" + formKind : "") + "_DESIGN_APPROVAL_FORM_" + (date || "날짜") + (useItem ? "_" + (item || "상세품목") : "") + (formNum ? "-" + formNum : "");
   var parts = [];
   if (useSub) parts.push(sub || "세부항목");
   if (dir !== "NONE") parts.push(dir || "방향");
@@ -112,14 +132,21 @@ function render() {
   var code = $("code").value.replace(/[\\\/:*?"<>|]/g, "").trim();
   var date = $("date").value;
   var sub = $("sub").value.replace(/[\\\/:*?"<>|]/g, "").trim();
-  $("out").textContent = build(type, code, dir, detail, num, date, useSub, sub, formNum, sampleNum);
+  var item = $("item").value.replace(/[\\\/:*?"<>|]/g, "").trim().replace(/\s+/g, "-");
+  $("out").textContent = build(type, code, dir, detail, num, date, useSub, sub, formNum, sampleNum, document.querySelector("input[name=kind]:checked").value, useItem, item);
   var isForm = type === "FORM";
+  var isLic = type === "LIC";
+  var company = $("company").value.trim();
+  if (isLic) $("out").textContent = license(company);
+  $("out").className = isLic ? "lic" : "";
 
   var missing = [];
   if (!code) missing.push("제품코드");
   if (!isForm && !dir) missing.push("방향");
   if (!isForm && useSub && !sub) missing.push("세부항목");
   if (date.length !== 6) missing.push("날짜 6자리");
+  if (isForm && useItem && !item) missing.push("상세품목");
+  if (isLic) missing = company ? [] : ["업체명"];
   $("copy").disabled = missing.length > 0;
   $("msg").textContent = missing.length ? "입력 필요: " + missing.join(", ") : "";
 
@@ -132,13 +159,23 @@ function render() {
   $("subbtn").setAttribute("aria-pressed", useSub);
   $("subbtn").textContent = useSub ? "세부항목 빼기" : "세부항목 추가";
   $("sub").hidden = !useSub;
-  $("dirbox").hidden = $("extrabox").hidden = isForm;
+  $("dirbox").hidden = $("extrabox").hidden = isForm || isLic;
+  $("codebox").hidden = $("datebox").hidden = isLic;
+  $("licbox").hidden = !isLic;
   $("formbox").hidden = !isForm;
-  $("datelegend").textContent = (isForm ? "3" : "5") + ". 날짜 (숫자 6자리)";
+  $("kindbox").hidden = !isForm;
+  $("itembtn").setAttribute("aria-pressed", useItem);
+  $("itembtn").textContent = useItem ? "상세품목 빼기" : "상세품목 추가";
+  $("item").hidden = !useItem;
+  $("datelegend").textContent = (isForm ? "4" : "5") + ". 날짜 (숫자 6자리)";
   $("fnum").textContent = formNum || "없음";
   $("fminus").disabled = formNum === 0;
   $("snum").textContent = sampleNum || "없음";
   $("sminus").disabled = sampleNum === 0;
+  $("sclear").setAttribute("aria-pressed", sampleNum > 0);
+  $("sclear").textContent = sampleNum ? "넘버링 빼기" : "넘버링 추가";
+  $("fclear").setAttribute("aria-pressed", formNum > 0);
+  $("fclear").textContent = formNum ? "넘버링 빼기" : "넘버링 추가";
 }
 
 DIRS.forEach(function (d) {
@@ -150,7 +187,7 @@ DIRS.forEach(function (d) {
   $("dirs").appendChild(b);
 });
 
-document.querySelectorAll("input[name=type]").forEach(function (r) { r.onchange = render; });
+document.querySelectorAll("input[name=type], input[name=kind]").forEach(function (r) { r.onchange = render; });
 $("code").oninput = render;
 $("date").oninput = function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); render(); };
 $("date").removeAttribute("maxlength"); // 26-12-23 처럼 붙여넣어도 숫자만 남김
@@ -168,6 +205,15 @@ $("fplus").onclick = function () { formNum++; render(); };
 $("fminus").onclick = function () { if (formNum > 0) formNum--; render(); };
 $("splus").onclick = function () { sampleNum++; render(); };
 $("sminus").onclick = function () { if (sampleNum > 0) sampleNum--; render(); };
+$("sclear").onclick = function () { sampleNum = sampleNum ? 0 : 1; render(); };
+$("fclear").onclick = function () { formNum = formNum ? 0 : 1; render(); };
+$("item").oninput = render;
+$("itembtn").onclick = function () {
+  useItem = !useItem;
+  if (!useItem) $("item").value = "";
+  render();
+  if (useItem) $("item").focus();
+};
 $("today").onclick = function () {
   var t = new Date();
   function two(n) { return ("0" + n).slice(-2); }
@@ -175,27 +221,35 @@ $("today").onclick = function () {
   render();
 };
 
-$("copy").onclick = function () {
-  var text = $("out").textContent;
-  function done() { $("msg").textContent = "복사됨: " + text; }
+function copyFrom(box, msg, doneText) {
+  var text = box.textContent;
+  function done() { msg.textContent = doneText || "복사됨: " + text; }
   function fallback() {
     var range = document.createRange();
-    range.selectNodeContents($("out"));
+    range.selectNodeContents(box);
     var sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
     var ok = false;
     try { ok = document.execCommand("copy"); } catch (e) {}
-    if (ok) done(); else $("msg").textContent = "자동 복사가 안 됩니다. 선택된 글자를 Ctrl+C로 복사하세요.";
+    if (ok) done(); else msg.textContent = "자동 복사가 안 됩니다. 선택된 글자를 Ctrl+C로 복사하세요.";
   }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
   else fallback();
-};
+}
+$("copy").onclick = function () { copyFrom($("out"), $("msg")); };
+
+function license(name) {
+  return "본 제품은 (주)컬러즈와 " + (name || "○○○") + "의 라이선스 계약에 따라, 한국 내에서만 판매를 허락받은 제품이며,\n본 제품 및 캐릭터의 무단 복제를 금합니다.";
+}
+$("company").oninput = render;
 
 $("reset").onclick = function () {
   document.querySelector("input[name=type]").checked = true;
+  document.querySelector("input[name=kind]").checked = true;
   $("code").value = ""; $("date").value = ""; $("sub").value = "";
   dir = ""; detail = false; num = 0; useSub = false; formNum = 0; sampleNum = 0;
+  $("company").value = ""; $("item").value = ""; useItem = false;
   render();
 };
 
